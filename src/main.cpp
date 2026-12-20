@@ -112,10 +112,12 @@ void RefreshCachedState() noexcept
 
     // Indoors: report the lighting template as the weather and the interior
     // lighting transition as the transition value. Outdoors: sky weather.
-    if (const auto* light = InteriorLighting(player)) {
+    if (const auto* cell = InteriorCell(player)) {
         fresh.isInterior = true;
-        fresh.currentWeatherID = light->formID;
         fresh.weatherTransition = InteriorWeatherTransition(sky);
+        if (cell->lightingTemplate) {
+            fresh.currentWeatherID = cell->lightingTemplate->formID;
+        }
     } else {
         fresh.isInterior = false;
         fresh.weatherTransition = sky->currentWeatherPct;
